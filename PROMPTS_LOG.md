@@ -8,13 +8,13 @@
 
 | ID | Data | Sistema | Módulo | Escopo | Status | Branch / Commit |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **12-S2-EMATER-FR-01** | 07/12 | EMATER | Fundo Rotativo | Auditoria AG, decisão técnica e migrations (Flyway) | ✅ Rodado | — |
-| **12-S2-EMATER-FR-02** | 07/12 | EMATER | Fundo Rotativo | Backend hexagonal (`emater-api`) | ✅ Rodado | — |
+| **12-S2-EMATER-FR-01** | 07/12 | EMATER | Fundo Rotativo | Auditoria AG, decisão técnica e migrations (Flyway) | ✅ Rodado | `feat/fundo-rotativo` / API `66c401b6` |
+| **12-S2-EMATER-FR-02** | 07/12 | EMATER | Fundo Rotativo | Backend hexagonal (`emater-api`) | ✅ Rodado | `feat/fundo-rotativo` / API `66c401b6` |
 | **12-S2-EMATER-FR-03** | — | EMATER | Fundo Rotativo | Frontend Portal Unificado (`emater-web`) | ⏳ Pendente | — |
 | **12-S2-EMATER-FR-04** | — | EMATER | Fundo Rotativo | Testes de regras de negócio e integração E2E | ⏳ Pendente | — |
-| **12-S2-EMATER-CT-01** | 07/12 | EMATER | CENTRER | Auditoria AG (`emater-web` OK; validar `emater-api`) | 🔄 Parcial | — |
-| **12-S2-EMATER-CT-02** | — | EMATER | CENTRER | Backend hexagonal e motor de reservas (`emater-api`) | ⏳ Pendente | — |
-| **12-S2-EMATER-CT-03** | — | EMATER | CENTRER | Frontend de reservas (`emater-web`) | ⏳ Pendente | — |
+| **12-S2-EMATER-CT-01** | 07/12 | EMATER | CENTRER | Auditoria AG (`emater-web` OK; validar `emater-api`) | 🔄 Parcial | `feat/centrer-backend` / API `185aea23`; `feat/centrer-frontend` / web `56b773a` |
+| **12-S2-EMATER-CT-02** | 07/12 | EMATER | CENTRER | Backend hexagonal e motor de reservas (`emater-api`). Compila; 29 de 39 testes executados dão erro porque o armazenamento local recusa a credencial (403). Migração de permissões renumerada para V46. Falta decidir o pool | 🔄 Parcial (Claude) | `feat/centrer-backend` / `185aea23` |
+| **12-S2-EMATER-CT-03** | 07/12 | EMATER | CENTRER | Frontend de reservas (`emater-web`). Build verde (175,4 KB, teto 176) e 32 testes. Falta testar contra a API real, Playwright e Lighthouse | 🔄 Parcial (Claude) | `feat/centrer-frontend` / `56b773a` |
 | **12-S2-EMATER-CT-04** | — | EMATER | CENTRER | Suíte de testes E2E, qualidade e bundle | ⏳ Pendente | — |
 
 
