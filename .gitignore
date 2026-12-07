@@ -1,0 +1,17 @@
+*
+
+!.gitignore
+!PROMPTS_LOG.md
+!CLAUDE.md
+!github-master.code-workspace
+!sync-torre.ps1
+
+!.agents/
+!.agents/rules/
+!.agents/rules/**
+!.agents/workflows/
+!.agents/workflows/**
+
+!.claude/
+!.claude/commands/
+!.claude/commands/**

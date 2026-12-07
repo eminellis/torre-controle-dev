@@ -1,0 +1,12 @@
+{
+  "folders": [
+    { "name": "Torre de Controle (D:\\GitHub)", "path": "." },
+    { "name": "EMATER - API", "path": "./EMATER/emater-api" },
+    { "name": "EMATER - Web", "path": "./EMATER/emater-web" }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true
+    }
+  }
+}
