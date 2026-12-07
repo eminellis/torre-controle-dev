@@ -16,3 +16,14 @@
 | **12-S2-EMATER-CT-02** | — | EMATER | CENTRER | Backend hexagonal e motor de reservas (`emater-api`) | ⏳ Pendente | — |
 | **12-S2-EMATER-CT-03** | — | EMATER | CENTRER | Frontend de reservas (`emater-web`) | ⏳ Pendente | — |
 | **12-S2-EMATER-CT-04** | — | EMATER | CENTRER | Suíte de testes E2E, qualidade e bundle | ⏳ Pendente | — |
+
+
+
+## 12-S1 (30/11/2026 – 06/12/2026)
+
+| ID | Data | Sistema | Módulo | Escopo | Status | Branch / Commit |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **12-S1-EMATER-AT-01** | 03–04/12 | EMATER | Atos Administrativos | Refatoração ENG-05/08, índice por ano, seed de permissões V43, recusa de ciclo entre atos, testes e docs (`emater-api` + `emater-web`). Falta trazer a `main` (atrás: API 113, web 21) | 🔄 Parcial | `feat/atos-administrativos` / API `828bd56a`, web `d7cddde` |
+| **12-S1-EMATER-RC-01** | 03–04/12 | EMATER | Recepção | Concorrência na visita, buscas com curinga, fachadas por recurso, seed V42, `Sede`→`Headquarters`, fotos no SeaweedFS, telas em 320 px e testes/Lighthouse. Falta trazer a `main` (atrás: API 113, web 21) | 🔄 Parcial | `feat/recepcao-sede` / API `7bfdae2c`; `feat/recepcao-padrao-portal` / web `06083d6` |
+| **12-S1-MINELLIS-APP-01** | 30/11 | MineliS | Minelli´S App (`gestao-financeira-app`) | Módulos financeiro, agenda, agentes e frentes (Supabase), GRANTs das tabelas novas, `SUPABASE_URL` normalizada, modo Outlook (COM) no worker de e-mail. Modo Outlook não testado no PC da EMATER | 🔄 Parcial | `main` / `972f473` |
+| **12-S1-EMATER-TI-01** | 02–03/12 | EMATER | Suporte TI | Base de conhecimento, diretório de garantias, informativos e apoio ao chamado (`emater-api` + `emater-web`). Em dia com a `main`; falta revisão e PR | 🔄 Parcial | `feat/suporte-ti-base-conhecimento` / API `fa2ce1c3`, web `89e7205` |
