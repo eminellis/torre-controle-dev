@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **12-S2-EMATER-FR-01** | 07/12 | EMATER | Fundo Rotativo | Auditoria AG, decisão técnica e migrations (Flyway) | ✅ Rodado | `feat/fundo-rotativo` / API `66c401b6` |
 | **12-S2-EMATER-FR-02** | 07/12 | EMATER | Fundo Rotativo | Backend hexagonal (`emater-api`) | ✅ Rodado | `feat/fundo-rotativo` / API `66c401b6` |
-| **12-S2-EMATER-FR-03** | 08/12 | EMATER | Fundo Rotativo | Frontend Portal Unificado (`emater-web`), rodado como `12-S2-EMATER-FUNR-03`. Telas prontas e 22 testes. Build verde (176,5 KB, teto subido de 175 para 177). Falta testar contra a API real, Playwright e Lighthouse | 🔄 Parcial (Claude) | `feat/fundo-rotativo` / web `0bda8f5` |
+| **12-S2-EMATER-FR-03** | 08/12 | EMATER | Fundo Rotativo | Frontend Portal Unificado (`emater-web`), rodado como `12-S2-EMATER-FUNR-03`. Telas prontas e 25 testes. Build verde (176,5 KB, teto subido de 175 para 177). Quatro lacunas da API fechadas. Falta testar contra a API real, Playwright e Lighthouse | 🔄 Parcial (Claude) | `feat/fundo-rotativo` / web `de3059a`, API `8f7d9c4f` |
 | **12-S2-EMATER-FR-04** | — | EMATER | Fundo Rotativo | Testes de regras de negócio e integração E2E | ⏳ Pendente | — |
 | **12-S2-EMATER-CT-01** | 07/12 | EMATER | CENTRER | Auditoria AG (`emater-web` OK; validar `emater-api`) | 🔄 Parcial | `feat/centrer-backend` / API `185aea23`; `feat/centrer-frontend` / web `56b773a` |
 | **12-S2-EMATER-CT-02** | 07/12 | EMATER | CENTRER | Backend hexagonal e motor de reservas (`emater-api`). Compila; 29 de 39 testes executados dão erro porque o armazenamento local recusa a credencial (403). Migração de permissões renumerada para V46. Falta decidir o pool | 🔄 Parcial (Claude) | `feat/centrer-backend` / `185aea23` |
