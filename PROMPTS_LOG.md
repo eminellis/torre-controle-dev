@@ -15,7 +15,7 @@
 | **12-S2-EMATER-CT-01** | 07/12 | EMATER | CENTRER | Auditoria AG (`emater-web` OK; validar `emater-api`) | 🔄 Parcial | `feat/centrer-backend` / API `185aea23`; `feat/centrer-frontend` / web `56b773a` |
 | **12-S2-EMATER-CT-02** | 07/12 | EMATER | CENTRER | Backend hexagonal e motor de reservas (`emater-api`). Compila; 29 de 39 testes executados dão erro porque o armazenamento local recusa a credencial (403). Migração de permissões renumerada para V46. Falta decidir o pool | 🔄 Parcial (Claude) | `feat/centrer-backend` / `185aea23` |
 | **12-S2-EMATER-CT-03** | 07/12 | EMATER | CENTRER | Frontend de reservas (`emater-web`). Build verde (175,4 KB, teto 176) e 32 testes. Falta testar contra a API real, Playwright e Lighthouse | 🔄 Parcial (Claude) | `feat/centrer-frontend` / `56b773a` |
-| **12-S2-EMATER-CT-04** | — | EMATER | CENTRER | Suíte de testes E2E, qualidade e bundle | ⏳ Pendente | — |
+| **12-S2-EMATER-CT-04** | 08/12 | EMATER | CENTRER | Suíte de testes E2E, qualidade e bundle, rodado como `12-S2-EMATER-CNTR-04`. `./mvnw verify` verde (4765 testes) e 41 provas Playwright. Falta: desempenho no celular abaixo de 90 em 4 a 5 telas (76 a 89), bundle 175,4 KB (pedido era 175) e decidir o pool | 🔄 Parcial (Claude) | `fix/test-storage-convenio-403` / API `590176bf`; `feat/centrer-frontend` / web `2623d1f` |
 
 
 
