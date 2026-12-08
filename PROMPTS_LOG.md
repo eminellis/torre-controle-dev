@@ -16,6 +16,7 @@
 | **12-S2-EMATER-CT-02** | 07/12 | EMATER | CENTRER | Backend hexagonal e motor de reservas (`emater-api`). Compila; 29 de 39 testes executados dão erro porque o armazenamento local recusa a credencial (403). Migração de permissões renumerada para V46. Falta decidir o pool | 🔄 Parcial (Claude) | `feat/centrer-backend` / `185aea23` |
 | **12-S2-EMATER-CT-03** | 07/12 | EMATER | CENTRER | Frontend de reservas (`emater-web`). Build verde (175,4 KB, teto 176) e 32 testes. Falta testar contra a API real, Playwright e Lighthouse | 🔄 Parcial (Claude) | `feat/centrer-frontend` / `56b773a` |
 | **12-S2-EMATER-CT-04** | 08/12 | EMATER | CENTRER | Suíte de testes E2E, qualidade e bundle, rodado como `12-S2-EMATER-CNTR-04`. `./mvnw verify` verde (4765 testes) e 41 provas Playwright. Bundle de 175,4 KB (teto 176) e pisos de desempenho no celular de 5 telas aceitos em 08/12. Antes da homologação: decidir o pool e `max_connections` | ✅ Rodado (Claude) | `fix/test-storage-convenio-403` / API `590176bf`; `feat/centrer-frontend` / web `ab3cbf0` |
+| **12-S2-EMATER-CENT-01** | 08/12 | EMATER | CENTRER | Manual do usuário (`/centrer/manual` e, sem login, `/centrer/ajuda`). Build verde (175,7 KB, teto 176) e testes do CENTRER passando. Falta ver a tela interna logada e rodar o Playwright responsivo. Lacunas: sem tela para pedido da própria EMATER, bloqueio de datas e troca de apartamento | 🔄 Parcial (Claude) | `feat/centrer-manual-usuario` / web `145dffe` |
 
 
 
