@@ -1,28 +1,52 @@
 # ==============================================================================
-# sync-torre.ps1 - Sincroniza Torre de Controle (PROMPTS_LOG.md) via WSL2
+# sync-torre.ps1 - Sincroniza a Torre de Controle (PROMPTS_LOG.md) - modo hibrido
+#   - Se a Torre existir no WSL2 (estacao do trabalho): executa via WSL2.
+#   - Caso contrario (Notebook ASUS): executa localmente em D:\GitHub, sem WSL2/Docker.
+# Uso: sync-torre.ps1 [-Message "chore(log): ..."]
 # ==============================================================================
+param([string]$Message = "")
 $ErrorActionPreference = "Stop"
 
-# Caminho dentro do Ubuntu (ajuste o nome da pasta da Torre se necessário)
 $wslBaseDir  = "~/projetos/emater"
 $wslTorreDir = "~/projetos/emater/torre-controle"
+$localTorre  = $PSScriptRoot
 
-Write-Host "[Sync-Torre] Sincronizando repositório da Torre no WSL2..." -ForegroundColor Cyan
-
-# 1. Puxa atualizações remotas (do notebook de casa ou da estação do trabalho)
-wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git pull --rebase --autostash"
-
-# 2. Verifica se há alterações locais não enviadas no PROMPTS_LOG.md e faz push
-$hasChanges = wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git status --porcelain"
-if ($hasChanges) {
-    $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-    $hostName  = $env:COMPUTERNAME
-    wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git add PROMPTS_LOG.md && git commit -m 'chore(torre): atualiza PROMPTS_LOG [$hostName $timestamp]' && git push"
-    Write-Host "[OK] PROMPTS_LOG.md sincronizado com o GitHub." -ForegroundColor Green
-} else {
-    Write-Host "[OK] Nenhuma alteração pendente em PROMPTS_LOG.md." -ForegroundColor Green
+function Test-TorreWsl {
+    if (-not (Get-Command wsl -ErrorAction SilentlyContinue)) { return $false }
+    $null = wsl -d Ubuntu -e bash -lc "test -d $wslTorreDir/.git" 2>$null
+    return ($LASTEXITCODE -eq 0)
 }
 
-# 3. Exibe resumo rápido das branches ativas nos repositórios do WSL2
-Write-Host "`n[Status dos repositórios em $wslBaseDir]" -ForegroundColor Cyan
-wsl -d Ubuntu -e bash -lc "for d in $wslBaseDir/*/.git; do repo=\$(dirname \"\$d\"); echo \"\$(basename \$repo): \$(git -C \"\$repo\" branch --show-current)\"; done"
+if (Test-TorreWsl) {
+    Write-Host "[Sync-Torre] Ambiente: WSL2-Ubuntu" -ForegroundColor Cyan
+    $msg = if ($Message) { $Message } else { "chore(torre): atualiza PROMPTS_LOG [$($env:COMPUTERNAME) $(Get-Date -Format 'yyyy-MM-dd HH:mm')]" }
+    wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git pull --rebase --autostash"
+    $hasChanges = wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git status --porcelain"
+    if ($hasChanges) {
+        wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git add PROMPTS_LOG.md && git commit -m '$msg' && git push"
+        Write-Host "[OK] PROMPTS_LOG.md sincronizado com o GitHub." -ForegroundColor Green
+    } else {
+        Write-Host "[OK] Nenhuma alteracao pendente em PROMPTS_LOG.md." -ForegroundColor Green
+    }
+    Write-Host "`n[Status dos repositorios em $wslBaseDir]" -ForegroundColor Cyan
+    wsl -d Ubuntu -e bash -lc "for d in $wslBaseDir/*/.git; do repo=`$(dirname `"`$d`"); echo `"`$(basename `$repo): `$(git -C `"`$repo`" branch --show-current)`"; done"
+}
+else {
+    Write-Host "[Sync-Torre] Ambiente: Windows-ASUS (modo leve, sem WSL2)" -ForegroundColor Cyan
+    $msg = if ($Message) { $Message } else { "chore(log): sync automatico PROMPTS_LOG" }
+    Set-Location $localTorre
+    if (-not (Test-Path ".git")) { Write-Host "[ERRO] $localTorre nao e um repositorio Git." -ForegroundColor Red; exit 1 }
+
+    git pull --rebase --autostash origin main
+    if ($LASTEXITCODE -ne 0) { Write-Host "[ERRO] git pull falhou." -ForegroundColor Red; exit 1 }
+
+    if (git status --porcelain -- PROMPTS_LOG.md) {
+        git add PROMPTS_LOG.md
+        git commit -m $msg
+        git push origin main
+        if ($LASTEXITCODE -ne 0) { Write-Host "[ERRO] git push falhou." -ForegroundColor Red; exit 1 }
+        Write-Host "[OK] PROMPTS_LOG.md sincronizado com o GitHub." -ForegroundColor Green
+    } else {
+        Write-Host "[OK] Nenhuma alteracao pendente em PROMPTS_LOG.md." -ForegroundColor Green
+    }
+}
