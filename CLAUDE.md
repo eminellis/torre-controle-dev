@@ -8,3 +8,4 @@
   2. Preencha Data (`DD/MM`), Status (`✅ Rodado (Claude)` ou `🔄 Parcial (Claude)`), Branch (`git branch --show-current`) e Commit (`git rev-parse --short HEAD`).
   3. Em `torre-controle`, rode `git add PROMPTS_LOG.md && git commit -m "chore(log): atualiza <ID> via Claude" && git push` (ou use `/encerrar`).
 - Para sincronizar a partir do Windows, `sync-torre.ps1` executa o pull/commit/push da Torre dentro do WSL2.
+- No Notebook ASUS (Windows, modo leve), a Torre fica em `D:\GitHub`: `sync-torre.ps1` detecta que nao ha Torre no WSL2 e faz pull/commit/push localmente, sem exigir Docker nem WSL2.
