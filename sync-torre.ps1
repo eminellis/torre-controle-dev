@@ -23,7 +23,7 @@ if (Test-TorreWsl) {
     wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git pull --rebase --autostash"
     $hasChanges = wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git status --porcelain"
     if ($hasChanges) {
-        wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git add PROMPTS_LOG.md && git commit -m '$msg' && git push"
+        wsl -d Ubuntu -e bash -lc "cd $wslTorreDir && git add PROMPTS_LOG.md CLAUDE.workspace.md && git commit -m '$msg' && git push"
         Write-Host "[OK] PROMPTS_LOG.md sincronizado com o GitHub." -ForegroundColor Green
     } else {
         Write-Host "[OK] Nenhuma alteracao pendente em PROMPTS_LOG.md." -ForegroundColor Green
@@ -40,8 +40,8 @@ else {
     git pull --rebase --autostash origin main
     if ($LASTEXITCODE -ne 0) { Write-Host "[ERRO] git pull falhou." -ForegroundColor Red; exit 1 }
 
-    if (git status --porcelain -- PROMPTS_LOG.md) {
-        git add PROMPTS_LOG.md
+    if (git status --porcelain -- PROMPTS_LOG.md CLAUDE.workspace.md) {
+        git add PROMPTS_LOG.md CLAUDE.workspace.md
         git commit -m $msg
         git push origin main
         if ($LASTEXITCODE -ne 0) { Write-Host "[ERRO] git push falhou." -ForegroundColor Red; exit 1 }

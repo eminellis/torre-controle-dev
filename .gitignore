@@ -3,6 +3,7 @@
 !.gitignore
 !PROMPTS_LOG.md
 !CLAUDE.md
+!CLAUDE.workspace.md
 !github-master.code-workspace
 !sync-torre.ps1
 
