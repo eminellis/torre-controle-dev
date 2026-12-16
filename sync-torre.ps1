@@ -29,7 +29,7 @@ if (Test-TorreWsl) {
         Write-Host "[OK] Nenhuma alteracao pendente em PROMPTS_LOG.md." -ForegroundColor Green
     }
     Write-Host "`n[Status dos repositorios em $wslBaseDir]" -ForegroundColor Cyan
-    wsl -d Ubuntu -e bash -lc "for d in $wslBaseDir/*/.git; do repo=`$(dirname `"`$d`"); echo `"`$(basename `$repo): `$(git -C `"`$repo`" branch --show-current)`"; done"
+    wsl -d Ubuntu -e bash -lc "for d in $wslBaseDir/*/.git; do repo=`${d%/.git}; echo `${repo##*/}: `$(git -C `$repo branch --show-current); done"
 }
 else {
     Write-Host "[Sync-Torre] Ambiente: Windows-ASUS (modo leve, sem WSL2)" -ForegroundColor Cyan

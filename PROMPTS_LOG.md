@@ -4,6 +4,13 @@
 > **Executores:** `(Claude)` = Claude Code CLI | `(AG)` = Antigravity IDE
 > **Sincronização:** Exclusiva por máquina (`D:\GitHub` ↔ Notebook Asus via GitHub)
 
+## 12-S3 (14/12/2026 – 20/12/2026)
+
+| ID | Data | Sistema | Módulo | Escopo | Status | Branch / Commit |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **12-S3-EMATER-INFRA-01** | 15/12 | EMATER | Torre de Controle | Inicialização do repositório Git em `D:\GitHub\EMATER` (branch `main` e `.gitignore`), correção e validação de `sync-torre.ps1` | ✅ Rodado (AG) | `main` (`1b04f74` em `Emater`) |
+| **12-S3-EMATER-INFRA-02** | 16/12 | EMATER | Torre de Controle & Artefatos | Conferência dos workflows `iniciar.md`/`encerrar.md` (atualizados via `origin/main` para modo híbrido), correção de escaping na linha 32 de `sync-torre.ps1` e primeiro push de 87 arquivos de artefatos/regras em `D:\GitHub\EMATER` | ✅ Rodado (AG) | `main` / `Emater` `1b04f74` |
+
 ## 12-S2 (07/12/2026 – 13/12/2026)
 
 | ID | Data | Sistema | Módulo | Escopo | Status | Branch / Commit |
