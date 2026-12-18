@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **12-S3-EMATER-INFRA-01** | 15/12 | EMATER | Torre de Controle | Inicialização do repositório Git em `D:\GitHub\EMATER` (branch `main` e `.gitignore`), correção e validação de `sync-torre.ps1` | ✅ Rodado (AG) | `main` (`1b04f74` em `Emater`) |
 | **12-S3-EMATER-INFRA-02** | 16/12 | EMATER | Torre de Controle & Artefatos | Conferência dos workflows `iniciar.md`/`encerrar.md` (atualizados via `origin/main` para modo híbrido), correção de escaping na linha 32 de `sync-torre.ps1` e primeiro push de 87 arquivos de artefatos/regras em `D:\GitHub\EMATER` | ✅ Rodado (AG) | `main` / `Emater` `1b04f74` |
-| **12-S3-EMATER-SUPT-02** | 18/12 | EMATER | Suporte TI x Inventário | APIs de integração, alçada regional e terceirizadas (`emater-api`). `verify`: unitários verdes; 17 falhas de integração em 6 classes, iguais no código anterior (`0bcd7235`). Antes do merge: renumerar migrations (`ticket` V16/V17 colidem com `origin/dev`; `access` V48 com `feat/results`) e decidir `warranty_vendor` x `external_support_provider` | 🔄 Parcial (Claude) | `feat/suporte-inventario-integracao` / `ab371630` |
+| **12-S3-EMATER-SUPT-02** | 18/12 | EMATER | Suporte TI x Inventário | APIs de integração, alçada regional e terceirizadas (`emater-api`). `verify`: unitários verdes; 17 falhas de integração em 6 classes, iguais no código anterior (`0bcd7235`). Migrations renumeradas (`ticket` V19/V20, `access` V49): esta branch deve entrar depois das demais. Antes do merge: decidir `warranty_vendor` x `external_support_provider` | 🔄 Parcial (Claude) | `feat/suporte-inventario-integracao` / `ab371630` |
 
 ## 12-S2 (07/12/2026 – 13/12/2026)
 
